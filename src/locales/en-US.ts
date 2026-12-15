@@ -112,6 +112,17 @@ const messages: MessageSchema = {
     forbidden: 'Permission denied',
     serverError: 'Server error',
   },
+  notification: {
+    title: 'Notifications',
+    empty: 'No notifications',
+    loading: 'Loading...',
+    markAllRead: 'Mark all read',
+    loadMore: 'Load more',
+    deletedActor: 'Deleted user',
+    mention: '{actor} mentioned you in a comment on task "{task}"',
+    assigned: '{actor} assigned task "{task}" to you',
+    statusChanged: '{actor} changed the status of task "{task}" to "{status}"',
+  },
   login: {
     subtitle: 'Sign in to your account',
     form: {
@@ -513,6 +524,8 @@ const messages: MessageSchema = {
       commentPlaceholder: 'Write your comment…',
       sendComment: 'Send Comment',
       noCommentPermission: 'You do not have permission to comment',
+      mentionHint: "Type {'@'} to mention a project member",
+      mentionNoMatch: 'No matching members',
     },
     toast: {
       tip: 'Notice',

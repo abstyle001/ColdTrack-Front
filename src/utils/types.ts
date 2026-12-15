@@ -134,6 +134,22 @@ interface TaskStats {
   myTaskCount: number;
 }
 
+type NotificationType = 'Mention' | 'TaskAssigned' | 'TaskStatusChanged';
+
+interface Notification {
+  id: number;
+  type: NotificationType;
+  taskId: number;
+  taskTitle: string;
+  commentId?: number;
+  commentExcerpt?: string;
+  actorId?: string;
+  actorName: string;
+  newStatus?: string;
+  isRead: boolean;
+  createdAt: string;
+}
+
 interface UserBrief {
   id: string;
   userName: string;
@@ -190,4 +206,6 @@ interface UpdateProjectPayload {
 export type { UserBrief, User, Department, DepartmentTree, Position, UserPositionView, Task, TaskComment, TokenClaim, Permission, Role, Tag, Project, ProjectMemberBrief, CreateProjectPayload, UpdateProjectPayload };
 
 export type { TaskStats, TaskDependency };
+
+export type { Notification, NotificationType };
 

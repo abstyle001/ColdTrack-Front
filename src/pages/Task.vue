@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { h, ref, resolveComponent, useTemplateRef, computed } from 'vue';
+import { h, ref, resolveComponent, useTemplateRef, computed, watch } from 'vue';
 import { useRoute } from 'vue-router';
 import { useI18n } from 'vue-i18n';
 import { parseDateTime, toCalendarDate, toTime } from '@internationalized/date';
@@ -17,6 +17,7 @@ import {
   createTaskRequest,
   updateTaskRequest,
   deleteTaskRequest,
+  getTaskRequest,
 } from '../api/task';
 import { fetchProjectDetailRequest } from '../api/project';
 import {
@@ -203,6 +204,18 @@ function openDetail(task: Task) {
   detailTask.value = task;
   detailOpen.value = true;
 }
+
+// 通知中心点击跳转（?taskId=N）时直接打开对应任务详情
+watch(
+  () => route.query.taskId,
+  async (taskId) => {
+    const id = Number(taskId);
+    if (!id) return;
+    const task = await getTaskRequest(id);
+    if (task) openDetail(task);
+  },
+  { immediate: true }
+);
 
 function openCreate() {
   editTarget.value = null;
