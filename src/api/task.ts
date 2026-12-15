@@ -138,10 +138,10 @@ export async function fetchTaskCommentsRequest(taskId: number) {
   return err ? null : data;
 }
 
-export async function createTaskCommentRequest(taskId: number, content: string) {
+export async function createTaskCommentRequest(taskId: number, content: string, mentionedUserIds?: string[]) {
   const [err, data] = await request<TaskComment>(`/task/${taskId}/comments`, "POST", {
     token: token.value,
-    body: { content },
+    body: { content, mentionedUserIds },
   });
   return { err, data };
 }

@@ -5,6 +5,9 @@
         <template #leading>
           <UDashboardSidebarCollapse />
         </template>
+        <template #right>
+          <NotificationBell />
+        </template>
       </UDashboardNavbar>
     </template>
     <template #body>

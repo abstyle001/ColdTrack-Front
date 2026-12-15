@@ -110,6 +110,17 @@ const messages = {
     forbidden: '没有权限',
     serverError: '服务器错误',
   },
+  notification: {
+    title: '通知',
+    empty: '暂无通知',
+    loading: '加载中...',
+    markAllRead: '全部已读',
+    loadMore: '加载更多',
+    deletedActor: '已删除用户',
+    mention: '{actor} 在任务「{task}」的评论中提到了你',
+    assigned: '{actor} 将任务「{task}」分配给了你',
+    statusChanged: '{actor} 将任务「{task}」的状态改为「{status}」',
+  },
   login: {
     subtitle: '登录到您的账户',
     form: {
@@ -511,6 +522,8 @@ const messages = {
       commentPlaceholder: '写下你的评论…',
       sendComment: '发送评论',
       noCommentPermission: '您没有评论权限',
+      mentionHint: "输入 {'@'} 可提及项目成员",
+      mentionNoMatch: '无匹配成员',
     },
     toast: {
       tip: '提示',
